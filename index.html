@@ -1,0 +1,224 @@
+<!doctype html> <!-- HTML5; si lo quitas, algunos navegadores usan modos antiguos -->
+<html lang="es"> <!-- Idioma del documento; mejora SEO/lectores. Cambiar a 'en' afecta detección de idioma -->
+<head>
+  <meta charset="utf-8"> <!-- Codificación UTF-8; evita caracteres raros. No cambiar salvo que sepas lo que haces -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Responsive en móviles; si lo quitas, se verá mal en celular -->
+  <title>Servicios Market PY</title> <!-- Título de pestaña; cámbialo para tu marca -->
+  <meta name="description" content="Marketplace de servicios en Paraguay: soporte informático, automotriz y bienestar."> <!-- Descripción SEO; edítalo para mejorar resultados -->
+  <link rel="stylesheet" href="styles.css"> <!-- Enlaza CSS; si cambias la ruta, actualiza el archivo correspondiente -->
+</head>
+<body> <!-- Inicio del cuerpo; todo lo visible va aquí -->
+
+  <header class="topbar"> <!-- Barra superior fija con blur; si quitas 'topbar', pierdes estilo y sticky -->
+    <div class="container row space-between"> <!-- Contenedor centrado + flex; cambiar 'container' altera anchos -->
+      <h1 class="brand">Servicios<span class="brand-accent">Market</span> PY</h1> <!-- Logo de texto; cambia el nombre aquí -->
+      <input id="searchInput" class="search" type="search" placeholder="Buscar: soporte, lavado, masaje..." /> <!-- Buscador; si cambias el id, actualiza JS -->
+      <button id="cartBtn" class="btn-outline"> <!-- Botón abre carrito; cambia id => actualiza JS -->
+        🧺 Carrito <span id="cartCount" class="badge">0</span> <!-- Contador dinámico; si cambias id, rompe el conteo -->
+      </button>
+    </div>
+  </header>
+
+  <main class="container"> <!-- Área principal con ancho máximo; quítalo y se verá de borde a borde -->
+    <section class="hero fade-in-up"> <!-- Hero con animación de entrada; quita 'fade-in-up' para desactivar -->
+      <h2>Encuentra el servicio que necesitas</h2> <!-- Mensaje principal; cámbialo libremente -->
+      <p>Soporte informático, automotriz y bienestar, con cobertura en ciudades del Paraguay.</p> <!-- Subtítulo uniformado -->
+    </section>
+
+   <section class="filters row wrap">
+  <div class="row gap">
+    <button class="chip chip-active" data-cat="Todos">Todos</button>
+    <button class="chip" data-cat="Soporte">Soporte</button>
+    <button class="chip" data-cat="Automotriz">Automotriz</button>
+    <button class="chip" data-cat="Bienestar">Bienestar</button>
+    <button class="chip" data-cat="Carpintería">Carpintería</button>              <!-- NUEVO -->
+    <button class="chip" data-cat="Limpieza de casas">Limpieza de casas</button>  <!-- NUEVO -->
+    <button class="chip" data-cat="Limpieza de piscinas">Limpieza de piscinas</button> <!-- NUEVO (VACÍO) -->
+    <button class="chip" data-cat="Remodelación de interiores">Remodelación de interiores</button> <!-- NUEVO (VACÍO) -->
+  </div>
+
+  <div class="row gap">
+    <label class="field-inline">
+      <span>Ciudad:</span>
+      <select id="citySelect" class="select">
+        <option value="Todas" selected>Todas</option>
+        <option>Itauguá</option><option>Capiatá</option><option>San Lorenzo</option>
+        <option>Fernando de la Mora</option><option>Asunción</option><option>San Bernardino</option>
+        <option>Ypacaraí</option><option>Pirayú</option><option>Encarnación</option>
+        <option>Caacupé</option><option>Villa Elisa</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+
+  <div class="layout">
+  <aside class="sidebar">
+    <section class="cities card fade-in-up">
+      <h3>Servicios disponibles por ciudad</h3>
+      <p class="muted">Seleccioná una ciudad en el filtro para ver servicios ofrecidos allí.</p>
+      <ul class="city-list" id="cityList"></ul> <!-- 👈 ID requerido -->
+    </section>
+  </aside>
+
+  <section class="content">
+    <div id="grid" class="grid"></div> <!-- 👈 ID requerido -->
+  </section>
+</div>
+
+
+
+     <!-- Formulario para ofrecer servicios -->
+    <section class="offer card fade-in-up">
+  <h3>¿Querés ofrecer tus servicios?</h3>
+  <p class="muted">Completá el formulario y lo revisaremos (pendiente de aprobación).</p>
+
+  <form id="offerForm" class="form-stacked"> <!-- Layout vertical profesional -->
+    <label class="field"> <!-- Campo: nombre del profesional -->
+  <span>Tu nombre y apellido</span> <!-- Etiqueta visible -->
+  <input name="providerName" placeholder="Ej: Juan Pérez" required /> <!-- Valor que se envía; 'required' obliga a completarlo -->
+</label>
+
+<label class="field"> <!-- Campo: teléfono -->
+  <span>Teléfono</span> <!-- Etiqueta -->
+  <input name="providerPhone" type="tel" placeholder="Ej: 0981 123 456" required /> <!-- type='tel' ayuda en móvil -->
+</label>
+
+<label class="field"> <!-- Campo: email -->
+  <span>Correo electrónico</span> <!-- Etiqueta -->
+  <input name="providerEmail" type="email" placeholder="tucorreo@dominio.com" required /> <!-- type='email' valida formato -->
+</label>
+
+    <label class="field">
+      <span>Servicio</span>
+      <input name="title" placeholder="Ej: Técnico informático a domicilio" required />
+    </label>
+
+    <label class="field">
+  <span>Categoría existente</span>
+  <select name="category" id="categorySelect" required>
+    <option>Soporte</option>
+    <option>Automotriz</option>
+    <option>Bienestar</option>
+    <option>Carpintería</option>
+    <option>Limpieza de casas</option>
+    <option>Limpieza de piscinas</option>
+    <option>Remodelación de interiores</option>
+  </select>
+</label>
+<div id="chipsBar" class="row gap">
+  <!-- tus chips existentes -->
+</div>
+
+
+   
+<label class="field">
+  <span>Nueva categoría (opcional)</span>
+  <input name="newCategory" placeholder="Ej: Electricista" />
+  <small class="help">Si escribís aquí, usaremos esta categoría en vez de la seleccionada arriba.</small>
+</label>
+
+    <label class="field">
+      <span>Ciudad</span>
+      <select name="city" required>
+        <option>Asunción</option><option>San Lorenzo</option><option>Capiatá</option>
+        <option>Itauguá</option><option>Fernando de la Mora</option><option>San Bernardino</option>
+        <option>Ypacaraí</option><option>Pirayú</option><option>Encarnación</option>
+        <option>Caacupé</option><option>Villa Elisa</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Precio (Gs)</span>
+      <input name="price" type="number" min="10000" step="1000" placeholder="120000" required />
+    </label>
+
+    <label class="field">
+      <span>Tiempo estimado de trabajo</span>
+      <input name="duration" placeholder="Ej: 1h, 45m" required />
+    </label>
+
+    <label class="field">
+      <span>Descripción</span>
+      <textarea name="short" rows="3" placeholder="Resumen breve del servicio" required></textarea>
+    </label>
+
+
+    <div class="form-actions">
+      <button class="btn-primary btn-large" type="submit">Enviar solicitud</button>
+    </div>
+  </form>
+</section>
+
+
+
+
+  <aside id="cartDrawer" class="drawer"> <!-- Drawer del carrito; id controlado por JS -->
+    <div class="drawer-panel"> <!-- Panel derecho; su animación depende de clases en CSS -->
+      <div class="drawer-head row space-between"> <!-- Encabezado del carrito -->
+        <h3>Tu carrito</h3> <!-- Título -->
+        <button id="closeCart" class="btn-icon" aria-label="Cerrar">✖</button> <!-- Cerrar; cambiar id => actualiza JS -->
+      </div>
+      <div id="cartItems" class="cart-items"> <!-- Ítems aquí; JS inyecta HTML -->
+        <!-- Generado por JS -->
+      </div>
+      <div class="drawer-footer"> <!-- Pie con subtotal y acción -->
+        <div class="row space-between">
+          <span>Subtotal</span>
+          <strong id="subtotal">Gs 0</strong> <!-- Suma dinámica; cambiar id rompe actualización -->
+        </div>
+        <button id="goCheckout" class="btn-primary" disabled>Continuar al Checkout</button> <!-- Deshabilitado si vacío -->
+      </div>
+    </div>
+  </aside>
+
+  <section id="checkout" class="checkout hidden"> <!-- Vista de checkout; 'hidden' lo oculta por defecto -->
+    <div class="container">
+      <button id="backToShop" class="link">&larr; Seguir comprando</button> <!-- Vuelve a catálogo -->
+      <h2>Checkout</h2>
+      <form id="checkoutForm" class="card"> <!-- Form de confirmación -->
+        <div class="row gap">
+          <label class="field">
+            <span>Nombre y apellido</span>
+            <input name="name" required /> <!-- Datos mínimos para demo -->
+          </label>
+          <label class="field">
+            <span>Fecha preferida</span>
+            <input type="date" name="date" required /> <!-- Fecha de servicio -->
+          </label>
+        </div>
+        <label class="field">
+          <span>Dirección</span>
+          <input name="address" required /> <!-- Dónde se presta el servicio -->
+        </label>
+        <label class="field">
+          <span>Notas (opcional)</span>
+          <textarea name="notes" rows="3" placeholder="Indica horarios, modelo de auto/equipo, etc."></textarea>
+        </label>
+        <div class="row space-between total">
+          <span>Total</span>
+          <strong id="checkoutTotal">Gs 0</strong> <!-- Se sincroniza con subtotal -->
+        </div>
+        <button class="btn-primary">Confirmar pedido</button> <!-- En demo, muestra alert -->
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer"> <!-- Pie de página -->
+    <div class="container center small">Practica para fronted</div> <!-- Texto informativo -->
+  </footer>
+
+  <script src="app.js"></script> <!-- Enlaza lógica; moverlo al <head> requiere 'defer' para que funcione -->
+    <!-- Modal de información del profesional -->
+<aside id="proModal" class="modal"> <!-- Contenedor overlay; oculto por defecto -->
+  <div class="modal-panel"> <!-- Caja centrada -->
+    <div class="modal-head row space-between"> <!-- Cabecera del modal -->
+      <h3 id="proTitle">Profesional</h3> <!-- Título dinámico (nombre/servicio) -->
+      <button id="closePro" class="btn-icon" aria-label="Cerrar">✖</button> <!-- Cerrar modal -->
+    </div>
+    <div id="proBody" class="modal-body"><!-- Aquí inyecta JS los datos del profesional --></div>
+  </div>
+</aside>
+
+</body>
+</html>
