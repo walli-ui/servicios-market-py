@@ -1,6 +1,6 @@
 # Servicios Market PY
 Marketplace de servicios (Soporte, Automotriz, Bienestar).  
-**Demo:** https://tu-usuario.github.io/servicios-market-py/
+**Demo:** https://walli-ui.github.io/servicios-market-py/
 
 ## Tecnologías
 HTML5, CSS3, JavaScript (sin framework). GitHub Pages.
